@@ -12,7 +12,23 @@ permissions:
   contents: read
 
 jobs:
+  main-quality:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      checks: read
+    runs-on: blacksmith-2vcpu-ubuntu-2404-arm
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Require official Treewitness success for this push
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/require-treewitness.sh
+
   lint-and-test:
+    if: github.event_name != 'push' || github.ref != 'refs/heads/main'
     runs-on: blacksmith-2vcpu-ubuntu-2404-arm
     timeout-minutes: 10
 
