@@ -5,4 +5,4 @@ Commit the receipt with a verified signature and include it in the pull request.
 If merging changes the tested tree, rerun the suite on the integrated candidate.
 
 On main, confirm the official Treewitness App (ID 6070083) reports
-`Treewitness / local-quality` success on the resulting commit SHA.
+`Treewitness` success on the resulting commit SHA.
