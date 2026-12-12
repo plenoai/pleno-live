@@ -126,6 +126,8 @@ jobs:
         with:
           tag_name: ${{ steps.meta.outputs.tag }}
           name: Preview ${{ steps.meta.outputs.sha }}
+          # immutable releases は公開後の asset 追加を拒否するため、draft で asset を揃えてから公開する
+          draft: true
           prerelease: true
           make_latest: false
           generate_release_notes: true
@@ -141,6 +143,11 @@ jobs:
           files: |
             ${{ steps.meta.outputs.apk }}
             pleno-live-latest.apk
+
+      - name: Publish preview release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release edit ${{ steps.meta.outputs.tag }} --draft=false --prerelease
 
       - name: Print download URL
         run: |
